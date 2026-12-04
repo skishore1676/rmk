@@ -212,8 +212,13 @@ class Dispatcher:
 
     def _invoke(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
         if method == "server/discover":
+            # Codex's rmcp client only recognizes a DiscoverResult carrying
+            # serverInfo, ttlMs and cacheScope; otherwise it misparses the reply
+            # and the handshake fails.  ttlMs=0 keeps discovery uncached.
             return {"supportedVersions": list(SUPPORTED_PROTOCOL_VERSIONS),
-                    "capabilities": copy.deepcopy(CAPABILITIES)}
+                    "capabilities": copy.deepcopy(CAPABILITIES),
+                    "serverInfo": dict(SERVER_INFO),
+                    "ttlMs": 0, "cacheScope": "private"}
         if method == "initialize":
             info = params.get("clientInfo")
             requested = params.get("protocolVersion")

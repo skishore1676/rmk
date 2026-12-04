@@ -94,6 +94,9 @@ def test_subprocess_discovery_and_ping_do_not_require_companion_configuration():
     assert discovery["supportedVersions"] == list(SUPPORTED_PROTOCOL_VERSIONS)
     assert discovery["capabilities"] == {"tools": {}}
     assert discovery["_meta"][SERVER_INFO_META]["name"] == "remarkable-companion"
+    assert discovery["serverInfo"]["name"] == "remarkable-companion"
+    assert discovery["ttlMs"] == 0
+    assert discovery["cacheScope"] == "private"
     assert replies[1]["result"]["protocolVersion"] == "2025-06-18"
     assert "resultType" not in replies[1]["result"]
     assert replies[2]["result"] == {}
